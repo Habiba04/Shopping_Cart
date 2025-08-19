@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shopping_cart/Pages/Cart.dart';
 import 'package:shopping_cart/Pages/ShoppingModel.dart';
 
 class Wishlist extends StatelessWidget {
@@ -8,7 +9,20 @@ class Wishlist extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Wishlist')),
+      appBar: AppBar(
+        title: const Text('Wishlist'),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.shopping_cart_rounded),
+                tooltip: 'Cart',
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => Cart()),
+                  );
+                },
+          )
+        ],),
       body: Consumer<ShoppingModel>(
         builder: (context, ShoppingModel, _) {
           return Padding(

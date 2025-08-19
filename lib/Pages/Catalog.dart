@@ -86,6 +86,11 @@ class Catalog extends StatelessWidget {
                               ShoppingModel.catalog[index],
                             );
                           }
+                          else {
+                            ShoppingModel.removeFromWishlist(
+                              ShoppingModel.catalog[index],
+                            );
+                          }
                         },
                         tooltip: 'Favorites',
                         icon:
