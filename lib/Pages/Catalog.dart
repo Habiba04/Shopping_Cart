@@ -5,7 +5,21 @@ import 'package:shopping_cart/Pages/ShoppingModel.dart';
 import 'package:shopping_cart/Pages/WishList.dart';
 
 class Catalog extends StatelessWidget {
-  const Catalog({super.key});
+  Catalog({super.key});
+
+  //catalog
+  final List<Product> catalog = [
+    Product(title: 'Apple Juice', price: 3.99),
+    Product(title: 'Whole Wheat Bread', price: 2.49),
+    Product(title: 'Organic Orange Juice', price: 4.99),
+    Product(title: 'Milk', price: 4.99),
+    Product(title: 'Eggs', price: 2.99),
+    Product(title: 'Body Wash', price: 4.99),
+    Product(title: 'Fresh Ground Coffee', price: 5.99),
+    Product(title: 'Trash Bags', price: 1.99),
+    Product(title: 'Lays Potato Chips', price: 2.79),
+    Product(title: 'Frozen Chicken', price: 7.99),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -61,17 +75,17 @@ class Catalog extends StatelessWidget {
             padding: const EdgeInsets.all(16.0),
             child: ListView.separated(
               separatorBuilder: (context, index) => SizedBox(height: 10),
-              itemCount: ShoppingModel.catalog.length,
+              itemCount: catalog.length,
               itemBuilder: (context, index) {
                 return ListTile(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                     side: BorderSide(color: Colors.grey.shade300),
                   ),
-                  key: ValueKey(ShoppingModel.catalog[index].title),
-                  title: Text(ShoppingModel.catalog[index].title),
+                  key: ValueKey(catalog[index].title),
+                  title: Text(catalog[index].title),
                   subtitle: Text(
-                    "\$" + ShoppingModel.catalog[index].price.toString(),
+                    "\$" + catalog[index].price.toString(),
                   ),
                   leading: Icon(Icons.shopping_bag_outlined),
                   trailing: Row(
@@ -80,22 +94,22 @@ class Catalog extends StatelessWidget {
                       IconButton(
                         onPressed: () {
                           if (!ShoppingModel.wishlist.contains(
-                            ShoppingModel.catalog[index],
+                            catalog[index],
                           )) {
                             ShoppingModel.addToWishlist(
-                              ShoppingModel.catalog[index],
+                              catalog[index],
                             );
                           }
                           else {
                             ShoppingModel.removeFromWishlist(
-                              ShoppingModel.catalog[index],
+                              catalog[index],
                             );
                           }
                         },
                         tooltip: 'Favorites',
                         icon:
                             ShoppingModel.wishlist.contains(
-                              ShoppingModel.catalog[index],
+                              catalog[index],
                             )
                             ? const Icon(Icons.favorite, color: Colors.red)
                             : const Icon(Icons.favorite_outline),
@@ -104,16 +118,16 @@ class Catalog extends StatelessWidget {
                         tooltip: 'Add to cart',
                         icon:
                             ShoppingModel.cart.contains(
-                              ShoppingModel.catalog[index],
+                              catalog[index],
                             )
                             ? const Icon(Icons.check, color: Colors.green)
                             : const Icon(Icons.add_shopping_cart_outlined),
                         onPressed: () {
                           if (!ShoppingModel.cart.contains(
-                            ShoppingModel.catalog[index],
+                            catalog[index],
                           )) {
                             ShoppingModel.addToCart(
-                              ShoppingModel.catalog[index],
+                              catalog[index],
                             );
                           }
                         },

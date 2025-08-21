@@ -58,8 +58,7 @@ class Cart extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "Total Price: \$" +
-                            ShoppingModel.totalPrice.toStringAsFixed(2),
+                        "Total Price: \$" + ShoppingModel.totalPrice.toString(),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
